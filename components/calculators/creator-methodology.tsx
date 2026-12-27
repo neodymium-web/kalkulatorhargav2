@@ -14,6 +14,15 @@ export function CreatorMethodology({ slug, formulaVersion }: { slug: CreatorSlug
           ? 'Rasio dihitung dari hitungan eksak dan dibulatkan sekali ke dua desimal persen, nilai setengah dibulatkan ke atas. Hasil positif yang membulat nol diberi tanda <0,01%. Impresi nol ditolak, bukan menghasilkan CTR nol.'
           : 'Pendapatan model dihitung dari pecahan eksak, lalu dibulatkan sekali ke dua desimal rupiah dengan nilai setengah ke atas. Nilai positif yang membulat nol ditandai <Rp0,01. Nol tayangan atau RPM tepat nol memberi Rp0,00.' 
   return <>
+     {slug === 'tiktok' && <>
+      <h2>Berapa rupiah untuk 50.000 views TikTok?</h2>
+      <p>Jika 50.000 tayangan memenuhi syarat dan RPM contoh Rp1.500, estimasinya 50.000 ÷ 1.000 × Rp1.500 = Rp75.000. Jika hanya 20.000 yang memenuhi syarat, hasilnya Rp30.000. Gunakan RPM dari laporan akun Anda. <a href="https://support.tiktok.com/id/business-and-creator/creator-rewards-program/how-is-the-creator-rewards-program-different-from-the-tiktok-creator-fund">Ketentuan Creator Rewards TikTok</a> menjelaskan tayangan yang memenuhi syarat.</p>
+      <h3>Bisakah saya cek saldo dari username?</h3>
+      <p>Saldo dan pembayaran hanya bisa dipastikan dari akun Anda. Kalkulator ini memakai angka yang Anda masukkan. Jumlah pengikut saja tidak menentukan penghasilan, dan hasil simulasi tidak dapat dicairkan.</p>
+      <h3>Bagaimana membandingkan engagement dua kreator?</h3>
+      <p>Ambil jumlah video terbaru yang sama untuk kedua akun. Jika 10 video mendapat 4.500 interaksi, rata-ratanya 450 per video. Dengan 10.000 pengikut, engagement per video adalah 4,5%. Modul rinci juga menghitung simpan dan memakai total interaksi selama periode yang dipilih, sehingga hasilnya bisa berbeda.</p>
+      <p>Untuk kerja sama merek, <Link href="/kalkulator/tarif-endorsement">hitung tarif endorsement dari biaya produksi</Link>. Untuk penjualan produk, gunakan <Link href="/kalkulator/tiktok-shop">kalkulator biaya TikTok Shop</Link>.</p>
+    </>}
     <h2>Cara menghitung</h2><p>{tool.formula}</p>
     <h3>Contoh perhitungan</h3><p>{tool.example}</p>
     {slug === 'tiktok' && Object.entries(creatorModes).map(([id, mode]) => <section key={id}>

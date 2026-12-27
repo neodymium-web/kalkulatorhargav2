@@ -96,6 +96,34 @@
     {
       "path": "lib/registry.ts",
       "sha256": "d1cbd6d6116aec2d326ef1a751ca3c0e56d3e214035d2a7f57b1b27368e9ada5"
+    },
+    {
+      "path": "app/kalkulator/emas/page.tsx",
+      "sha256": "ba433685e5c53e11bbf769eaead89ecc8287f139577c9403e66e6fe5ee9d7df5"
+    },
+    {
+      "path": "components/quick-estimate.tsx",
+      "sha256": "5c16ad9482f40fff2bc92b71268db6d154b6769a1759fdd2efbb74aa91a02c3d"
+    },
+    {
+      "path": "lib/quick-estimates.ts",
+      "sha256": "72370a54b1782e9045a07e2f381fe520abf8853677435db31fbe60e0ef408370"
+    },
+    {
+      "path": "lib/creator-analytics/tools.ts",
+      "sha256": "783034414dd756f4107e01a148767657522d9dd1276590b1f53baac9e3dd7887"
+    },
+    {
+      "path": "components/calculators/creator-form.tsx",
+      "sha256": "6dae33837db3d598219dc6a242bc3d0e6d8ba47d87ea577d28814c04c4ae586b"
+    },
+    {
+      "path": "components/calculators/creator-methodology.tsx",
+      "sha256": "da6b566a1a719806526d943581eba426bebc73ae95feb64a224780c603f6948b"
+    },
+    {
+      "path": "app/kalkulator/[slug]/page.tsx",
+      "sha256": "fa003718b8b1226a1e90cc0e2bb12eac41eac78397921ec61a5160ab57048e8b"
     }
   ]
 }

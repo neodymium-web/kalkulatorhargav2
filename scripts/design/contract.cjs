@@ -3,6 +3,13 @@ const crypto = require('node:crypto')
 const { execFileSync } = require('node:child_process')
 const baseline = '141659c52af8533df7df9514ef73a99b23fd1642'
 const allowed = [
+  'app/kalkulator/[slug]/page.tsx',
+  'components/calculators/creator-methodology.tsx',
+  'components/calculators/creator-form.tsx',
+  'lib/creator-analytics/tools.ts',
+  'lib/quick-estimates.ts',
+  'components/quick-estimate.tsx',
+  'app/kalkulator/emas/page.tsx',
   'components/breadcrumb.tsx', 'lib/registry.ts',
   'app/layout.tsx', 'app/tokens.css', 'components/breadcrumb.module.css',
   'components/calculator-page.tsx', 'components/category-page.tsx',

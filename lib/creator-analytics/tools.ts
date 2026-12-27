@@ -84,7 +84,7 @@ export const creatorTools = {
     sources: ['rpm'], faq: [{ question: 'Apakah RPM sama dengan CPM?', answer: 'Tidak. RPM kreator memakai pendapatan pada basis tayangan terkait; CPM pengiklan berhubungan dengan biaya per seribu impresi iklan. Keduanya tidak dapat saling menggantikan.' }], testCase: 'YouTube model uses matching total-view RPM without invented revenue share',
   },
   tiktok: {
-    title: 'Kalkulator TikTok Kreator', description: 'Simulasi penghasilan, engagement, rentang penawaran sponsor dan perbandingan akun TikTok dari asumsi manual, tanpa tarif resmi.', keywords: ['kalkulator tiktok', 'penghasilan kreator tiktok', 'engagement tiktok', 'rate card tiktok', 'perbandingan akun tiktok'],
+    title: 'Kalkulator TikTok Kreator', description: 'Hitung penghasilan TikTok dalam rupiah dari views, sponsor, dan affiliate. Cek engagement per video atau bandingkan dua akun tanpa login.', keywords: ['kalkulator tiktok', 'penghasilan kreator tiktok', 'engagement tiktok', 'rate card tiktok', 'perbandingan akun tiktok'],
     inputFields: creatorModes.earnings.inputFields, outputFields: creatorModes.earnings.outputFields, engine: calculateTiktok,
     hint: creatorModes.earnings.hint,
     formula: 'Empat modul mandiri: pendapatan asumsi RPM dan sumber neto, rasio engagement akun, penawaran sponsor berbasis biaya, serta selisih metrik manual A/B.',
