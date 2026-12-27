@@ -88,6 +88,14 @@
     {
       "path": "components/ui/table-scroll.ts",
       "sha256": "b85070e39705eb204104eac4f9caaa6670a14b2b31a169f659011591281ec0ba"
+    },
+    {
+      "path": "components/breadcrumb.tsx",
+      "sha256": "f7b9a2d101dab85a824188f716014e99317c5b875080f6578486e01c78f808c6"
+    },
+    {
+      "path": "lib/registry.ts",
+      "sha256": "d1cbd6d6116aec2d326ef1a751ca3c0e56d3e214035d2a7f57b1b27368e9ada5"
     }
   ]
 }
