@@ -131,7 +131,7 @@
     },
     {
       "path": "components/calculators/hpp-form.tsx",
-      "sha256": "997a57fb48d08495078dfea274aac468132c3e93d103de0160af251baaa16c6c"
+      "sha256": "01507f01db85695a30b1682840c6421b8bf52aec35c6f479e3e3aae218c6a1fa"
     },
     {
       "path": "components/calculators/hpp.module.css",
@@ -140,6 +140,10 @@
     {
       "path": "components/calculators/hpp.tsx",
       "sha256": "e0cbf9103e39ab2aa55e084f7915e16b57faac2713f2890246b59daf553ea813"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "9a602ff209540273de1b7255a1142bcd02b4f62e125ac10c17cbe9eeb5ccbb63"
     }
   ]
 }

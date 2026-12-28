@@ -123,7 +123,10 @@ export function HppForm() {
       </Select>
       {field('target', 'Target (%)')}{field('fee', 'Biaya marketplace (%)')}{field('flat')}
       <p>Bagi biaya per pesanan dengan jumlah produk dalam pesanan. Untuk penjualan langsung tanpa biaya, isi 0.</p>
-      <label className={css.wide}><input type="checkbox" checked={live} onChange={e => { setLive(e.target.checked); submit(false) }} /> Hitung otomatis</label>
+      <Button variant={live ? 'primary' : 'secondary'} role="switch" aria-checked={live}
+        onClick={() => { setLive(!live); submit(false) }}>
+        Hitung otomatis <span aria-hidden="true">({live ? 'aktif' : 'nonaktif'})</span>
+      </Button>
       <Button variant="secondary" onClick={() => load(-1)}>Kosongkan semua</Button>
       {valid && <a className={css.mini} href="#hasil-hpp">HPP {rp(r.hpp)} · Jual {rp(r.price)} ↓</a>}
     </CalculatorForm>

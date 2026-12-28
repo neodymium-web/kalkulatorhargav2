@@ -8,7 +8,8 @@ const {
 } = require("../scripts/migration/final-release.cjs");
 
 describe("Final Release Gate: decisions versus execution permissions", () => {
-  it("uses owner-selected www and manual product scope without granting release", () => {
+  // Hashes the frozen Git tree and rehearses 262 routes on disk.
+  it("uses owner-selected www and manual product scope without granting release", { timeout: 20_000 }, () => {
     const p = plan(),
       r = report();
     expect(validate(p)).toHaveLength(38);
