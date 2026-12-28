@@ -1,0 +1,28 @@
+import { expect, test } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+
+test('HPP pricing examples, detail, mode change and CSV', async ({ page }) => {
+  await page.goto('/kalkulator/hpp')
+  await expect(page.getByRole('button', { name: 'Hitung HPP' })).toBeEnabled()
+  await page.getByLabel('Mulai dari contoh').selectOption('0')
+  const results = page.getByRole('region', { name: 'Hasil perhitungan' })
+  await expect(results).toContainText(/Rp\s*12\.167/)
+  await page.getByText('Rincian biaya', { exact: true }).click()
+  await expect(page.getByLabel('Nama bahan')).toHaveCount(3)
+  await page.getByLabel('Dasar keuntungan').selectOption('Markup')
+  await expect(results).toContainText(/Rp\s*10\.220/)
+  await page.getByText('+ Tambah bahan').click()
+  await page.getByLabel('Nama bahan').last().fill('=1+1')
+  const pending = page.waitForEvent('download')
+  await page.getByText('Unduh rincian CSV').click()
+  expect(await readFile(await (await pending).path(), 'utf8')).toContain("'=1+1")
+  await page.getByText('Hitung cepat', { exact: true }).click()
+  await page.getByLabel('Bahan baku').fill('10000')
+  page.once('dialog', dialog => dialog.dismiss())
+  await page.getByText('Rincian biaya', { exact: true }).click()
+  await expect(page.getByLabel('Nama bahan')).toHaveCount(4)
+  await expect(results).toContainText(/Rp\s*10\.220/)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.getByText('Kosongkan semua').click()
+  await expect(page.getByText('Unduh rincian CSV')).toBeDisabled()
+})

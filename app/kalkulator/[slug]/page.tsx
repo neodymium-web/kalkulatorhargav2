@@ -22,7 +22,11 @@ function getCalculator(slug: string) {
 
 export async function generateMetadata({ params }: RouteProps) {
   const { tool } = getCalculator((await params).slug)
-  return calculatorMetadata(tool)
+  const metadata = calculatorMetadata(tool)
+  if (tool.slug === 'tiktok') {
+    metadata.title = 'Kalkulator TikTok: Penghasilan Rupiah & Engagement Rate'
+  }
+  return metadata
 }
 
 export default async function CalculatorRoute({ params }: RouteProps) {

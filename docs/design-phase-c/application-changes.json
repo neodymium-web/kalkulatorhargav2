@@ -88,6 +88,58 @@
     {
       "path": "components/ui/table-scroll.ts",
       "sha256": "b85070e39705eb204104eac4f9caaa6670a14b2b31a169f659011591281ec0ba"
+    },
+    {
+      "path": "components/breadcrumb.tsx",
+      "sha256": "f7b9a2d101dab85a824188f716014e99317c5b875080f6578486e01c78f808c6"
+    },
+    {
+      "path": "lib/registry.ts",
+      "sha256": "b6770a9ccad90fff825f9a91e8896e1a3661ee2741b1a2134d7a32e035b60f0b"
+    },
+    {
+      "path": "app/kalkulator/emas/page.tsx",
+      "sha256": "ba433685e5c53e11bbf769eaead89ecc8287f139577c9403e66e6fe5ee9d7df5"
+    },
+    {
+      "path": "components/quick-estimate.tsx",
+      "sha256": "5c16ad9482f40fff2bc92b71268db6d154b6769a1759fdd2efbb74aa91a02c3d"
+    },
+    {
+      "path": "lib/quick-estimates.ts",
+      "sha256": "72370a54b1782e9045a07e2f381fe520abf8853677435db31fbe60e0ef408370"
+    },
+    {
+      "path": "lib/creator-analytics/tools.ts",
+      "sha256": "783034414dd756f4107e01a148767657522d9dd1276590b1f53baac9e3dd7887"
+    },
+    {
+      "path": "components/calculators/creator-form.tsx",
+      "sha256": "6dae33837db3d598219dc6a242bc3d0e6d8ba47d87ea577d28814c04c4ae586b"
+    },
+    {
+      "path": "components/calculators/creator-methodology.tsx",
+      "sha256": "da6b566a1a719806526d943581eba426bebc73ae95feb64a224780c603f6948b"
+    },
+    {
+      "path": "app/kalkulator/[slug]/page.tsx",
+      "sha256": "fa003718b8b1226a1e90cc0e2bb12eac41eac78397921ec61a5160ab57048e8b"
+    },
+    {
+      "path": "lib/hpp-pricing.ts",
+      "sha256": "b8cfd64da008de4cc3606a5d881708ccd80572d6d84571fc006025b8415892f8"
+    },
+    {
+      "path": "components/calculators/hpp-form.tsx",
+      "sha256": "997a57fb48d08495078dfea274aac468132c3e93d103de0160af251baaa16c6c"
+    },
+    {
+      "path": "components/calculators/hpp.module.css",
+      "sha256": "84a2eeff9e45d1dbc898c1611075f535bcf0a53e10ebfd10b98cc8ffcb9c781b"
+    },
+    {
+      "path": "components/calculators/hpp.tsx",
+      "sha256": "e0cbf9103e39ab2aa55e084f7915e16b57faac2713f2890246b59daf553ea813"
     }
   ]
 }

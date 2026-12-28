@@ -319,7 +319,7 @@ export const definitions: readonly CalculatorDefinition[] = [{
   metadata: {
     locale: 'id-ID',
     title: 'Kalkulator HPP',
-    description: 'Hitung total biaya produksi dan harga pokok produksi per unit.',
+    description: 'Hitung HPP makanan dan produk per unit dari bahan, upah, kemasan, dan overhead. Tentukan harga jual dengan margin, markup, dan biaya marketplace.',
     keywords: ['harga pokok produksi', 'modal', 'biaya produksi'],
   },
   inputFields: [
@@ -371,11 +371,51 @@ export function listCategoryHubs(records = definitions) {
   )
 }
 
+const relatedTopics = [
+  ['hpp', 'yield-bahan', 'food-cost', 'harga-pokok-penjualan', 'harga-jual'],
+  ['harga-jual', 'margin-laba', 'markup', 'bep', 'target-laba'],
+  ['perputaran-persediaan', 'reorder-point', 'eoq', 'utilisasi-kapasitas'],
+  ['arus-kas', 'runway-kas', 'payback-period', 'penyusutan-garis-lurus'],
+  ['biaya-layanan', 'tarif-freelance', 'harga-borongan', 'harga-jual'],
+  ['roas', 'roas-impas', 'acos', 'konversi-toko', 'nilai-pesanan-rata-rata'],
+  ['berat-volumetrik', 'subsidi-ongkir', 'biaya-kemasan', 'biaya-retur', 'kerugian-cod'],
+  ['harga-jual-marketplace', 'promo-seller', 'bundel-produk', 'stok-cover', 'nilai-pesanan-rata-rata'],
+  ['banding-biaya-marketplace', 'shopee', 'tokopedia', 'tiktok-shop', 'lazada', 'blibli'],
+  ['bunga-sederhana', 'bunga-majemuk', 'deposito', 'inflasi', 'target-tabungan'],
+  ['cicilan-anuitas', 'cicilan-flat', 'bunga-efektif-pinjaman', 'rasio-cicilan'],
+  ['kpr', 'pelunasan-dipercepat', 'refinancing', 'cicilan-anuitas'],
+  ['dana-darurat', 'target-tabungan', 'kurs-mata-uang', 'inflasi'],
+  ['imbal-hasil-investasi', 'cagr', 'nilai-kini', 'npv'],
+  ['rata-rata-beli-saham', 'untung-rugi-saham', 'imbal-hasil-investasi'],
+  ['engagement-rate', 'pertumbuhan-pengikut', 'tiktok', 'tarif-endorsement'],
+  ['cpm', 'cpc', 'cpa', 'ctr'],
+  ['estimasi-youtube', 'waktu-tonton', 'cpm'],
+  ['diskon', 'harga-per-satuan', 'bagi-tagihan', 'persen', 'perubahan-persen'],
+  ['selisih-tanggal', 'hari-kerja', 'usia', 'durasi-kerja'],
+  ['konsumsi-bbm', 'kecepatan-rata-rata', 'durasi-kerja'],
+  ['biaya-listrik', 'biaya-air', 'harga-per-satuan'],
+  ['kebutuhan-cat', 'kebutuhan-keramik', 'volume-beton', 'skala-denah', 'konversi-panjang'],
+  ['konversi-panjang', 'konversi-berat', 'konversi-suhu'],
+  ['ppn', 'pajak-impor', 'pph-final-umkm'],
+  ['pph-23', 'pph-4-ayat-2-sewa', 'gross-up-pajak'],
+  ['pph-21-bulanan', 'pph-21-rekonsiliasi', 'gross-up-pajak'],
+  ['bphtb', 'pbb-p2', 'pph-4-ayat-2-sewa'],
+]
+
 export function relatedCalculators(tool: PublishedCalculator, records = definitions) {
   const categoryIds = [tool.primaryCategory, ...tool.secondaryCategories]
-  return listPublished(records).filter(candidate =>
-    candidate.id !== tool.id && categoryIds.some(category => belongsTo(candidate, category)),
+  const candidates = listPublished(records).filter(candidate =>
+    categoryIds.some(category => belongsTo(candidate, category)),
   )
+  // Rotate the remaining cards so the first server-rendered page also links to later entries.
+  const index = candidates.findIndex(candidate => candidate.id === tool.id)
+  const others = index < 0 ? candidates : [...candidates.slice(index + 1), ...candidates.slice(0, index)]
+  const topics = relatedTopics.filter(group => group.includes(tool.slug))
+  const closest = new Set(topics.flat())
+  return [
+    ...others.filter(candidate => closest.has(candidate.slug)),
+    ...others.filter(candidate => !closest.has(candidate.slug)),
+  ]
 }
 
 export function sitemapPaths(records = definitions) {

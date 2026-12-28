@@ -3,6 +3,7 @@ import { useId, useState } from 'react'
 import { creatorTools, creatorModes, type CreatorSlug, type CreatorTool } from '../../lib/creator-analytics/tools'
 import type { CreatorResult, CreatorMode } from '../../lib/creator-analytics/engines'
 import { formatCreator } from '../../lib/creator-analytics/format'
+import { QuickEstimate } from '../quick-estimate'
 import { StructuredForm } from '../ui/structured-form'
 import { ResultPanel } from '../ui/calculator'
 import { Select } from '../ui/controls'
@@ -28,8 +29,9 @@ function TiktokSuite() {
   const [mode, setMode] = useState<CreatorMode>('earnings')
   const id = useId()
   return <>
+    <QuickEstimate kind="tiktok" />
     <section className={`${layout.panel} ${sections.section}`} aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`}>Empat modul TikTok Kreator</h2>
+      <h2 id={`${id}-title`}>Hitung lebih rinci untuk akun TikTok Anda</h2>
       <p id={`${id}-hint`} className={layout.hint}>Pilih satu modul. Setiap modul bekerja mandiri; mengganti modul menghapus input dan hasil sebelumnya. Semua data diisi manual.</p>
       <Select id={`${id}-mode`} label="Pilih modul TikTok Kreator" value={mode} aria-describedby={`${id}-hint`} aria-controls={`${id}-panel`}
         onChange={event => setMode(event.target.value as CreatorMode)}>
