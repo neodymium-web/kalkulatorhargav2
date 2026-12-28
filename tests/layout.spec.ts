@@ -37,7 +37,7 @@ test('serves public content without JavaScript', async ({ browser, baseURL }) =>
     await page.goto('/')
     await expect(page.getByRole('link', { name: /Kalkulator HPP/ })).toBeVisible()
     await page.goto('/kalkulator/hpp')
-    await expect(page.getByRole('heading', { name: 'Cara menghitung HPP' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Cara menghitung HPP', level: 2, exact: true })).toBeVisible()
     await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://kalkulatorharga.com/kalkulator/hpp')
   } finally {
     await context.close()

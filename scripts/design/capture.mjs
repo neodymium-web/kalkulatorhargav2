@@ -14,7 +14,7 @@ export async function prepare(page, name) {
     else await input.fill(value)
   }
   if (name === 'hpp') {
-    for (const [label, value] of Object.entries({ 'Bahan baku (Rp)': '240000', 'Tenaga kerja langsung (Rp)': '120000', 'Overhead produksi (Rp)': '40000', 'Jumlah unit': '100' })) await page.getByLabel(label, { exact: true }).fill(value)
+    for (const [label, value] of Object.entries({ 'Bahan baku (Rp)': '240000', 'Tenaga kerja langsung (Rp)': '120000', 'Overhead produksi (listrik dan gas, Rp)': '40000', 'Jumlah unit layak jual': '100' })) await page.getByLabel(label, { exact: true }).fill(value)
     await page.getByRole('button', { name: 'Hitung HPP', exact: true }).click()
   }
   if (name === 'stock') {
