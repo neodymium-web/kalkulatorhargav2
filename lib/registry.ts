@@ -319,7 +319,7 @@ export const definitions: readonly CalculatorDefinition[] = [{
   metadata: {
     locale: 'id-ID',
     title: 'Kalkulator HPP',
-    description: 'Hitung total biaya produksi dan harga pokok produksi per unit.',
+    description: 'Hitung HPP makanan dan produk per unit dari bahan, upah, kemasan, dan overhead. Tentukan harga jual dengan margin, markup, dan biaya marketplace.',
     keywords: ['harga pokok produksi', 'modal', 'biaya produksi'],
   },
   inputFields: [
