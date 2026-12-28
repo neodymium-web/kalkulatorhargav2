@@ -3,6 +3,7 @@ const crypto = require('node:crypto')
 const { execFileSync } = require('node:child_process')
 const baseline = '141659c52af8533df7df9514ef73a99b23fd1642'
 const allowed = [
+  'package-lock.json',
   'components/calculators/hpp.tsx',
   'components/calculators/hpp.module.css',
   'components/calculators/hpp-form.tsx',
