@@ -11,6 +11,10 @@ const copyChanges: { id: string; before: string; after: string }[] = JSON.parse(
 const cases: { slug: string; id: string; input: Record<string, unknown> }[] = JSON.parse(readFileSync('docs/audit/oracles.json', 'utf8')).cases
 // SEO updates after the frozen cutover catalogue. Keep expectations independent of app code.
 const seoUpdates: Record<string, { title: string; description: string }> = {
+  'arus-kas': {
+    title: 'Kalkulator Arus Kas UMKM dan Laporan Cash Flow',
+    description: 'Hitung arus kas bersih dan saldo akhir UMKM. Rinci kas masuk dan keluar, simulasikan pembayaran terlambat, lalu unduh laporan CSV.',
+  },
   hpp: {
     title: 'Kalkulator HPP',
     description: 'Hitung HPP makanan dan produk per unit dari bahan, upah, kemasan, dan overhead. Tentukan harga jual dengan margin, markup, dan biaya marketplace.',

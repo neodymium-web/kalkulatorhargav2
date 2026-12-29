@@ -23,6 +23,7 @@ function getCalculator(slug: string) {
 export async function generateMetadata({ params }: RouteProps) {
   const { tool } = getCalculator((await params).slug)
   const metadata = calculatorMetadata(tool)
+  if (tool.slug === 'arus-kas') metadata.title = 'Kalkulator Arus Kas UMKM dan Laporan Cash Flow'
   if (tool.slug === 'tiktok') {
     metadata.title = 'Kalkulator TikTok: Penghasilan Rupiah & Engagement Rate'
   }

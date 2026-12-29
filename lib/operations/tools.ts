@@ -63,7 +63,7 @@ export const operationTools = {
   },
   'arus-kas': {
     title: 'Kalkulator Arus Kas',
-    description: 'Hitung arus kas bersih dan saldo kas akhir dari saldo awal, penerimaan, serta pengeluaran.',
+    description: 'Hitung arus kas bersih dan saldo akhir UMKM. Rinci kas masuk dan keluar, simulasikan pembayaran terlambat, lalu unduh laporan CSV.',
     keywords: ['arus kas', 'saldo kas akhir', 'kas masuk dan keluar'],
     inputFields: [...period, money('opening', 'Saldo awal'), money('receipts', 'Kas masuk'), money('payments', 'Kas keluar')],
     outputFields: [money('closing', 'Saldo akhir'), money('net', 'Arus kas bersih')],

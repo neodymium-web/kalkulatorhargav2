@@ -19,8 +19,8 @@ const notes: Record<OperationSlug, { formula: string; example: string; limits: s
   },
   'arus-kas': {
     formula: 'Arus kas bersih = kas masuk − kas keluar. Saldo akhir = saldo awal + arus kas bersih.',
-    example: 'Saldo awal Rp35.000, penerimaan Rp48.000, dan pengeluaran Rp91.000 memberi arus bersih −Rp43.000 dan saldo akhir −Rp8.000.',
-    limits: 'Gunakan saldo awal pada awal rentang dan transaksi kas aktual dalam rentang itu. Ini ringkasan kas. Laporan arus kas lengkap juga mengelompokkan transaksi operasi, investasi, dan pendanaan.',
+    example: 'Warung memulai Januari dengan Rp2 juta. Penerimaan pelanggan Rp12 juta dikurangi stok, upah, dan biaya rutin Rp10 juta menghasilkan kas operasi Rp2 juta. Warung membeli alat Rp3 juta dan menerima pinjaman Rp1,5 juta. Arus kas bersih Rp500 ribu, sehingga saldo akhir Rp2,5 juta.',
+    limits: 'Catat uang saat diterima atau dibayar. Hindari menghitung transfer antarrekening sendiri dua kali. Ringkasan ini tidak menunjukkan saldo terendah di tengah periode.',
   },
   'utilisasi-kapasitas': {
     formula: 'Utilisasi = produksi aktual ÷ kapasitas acuan tersedia × 100%.',
@@ -32,10 +32,22 @@ const notes: Record<OperationSlug, { formula: string; example: string; limits: s
 export function OperationsMethodology({ slug, formulaVersion }: { slug: OperationSlug; formulaVersion: string }) {
   const note = notes[slug]
   return <>
-    <h2>Cara menghitung</h2>
+    <h2>{slug === 'arus-kas' ? 'Cara menghitung arus kas bersih dan saldo akhir' : 'Cara menghitung'}</h2>
     <p>{note.formula}</p>
     <h3>Contoh perhitungan</h3>
     <p>{note.example}</p>
+    {slug === 'arus-kas' && <>
+      <h3>Apa yang masuk ke laporan arus kas usaha?</h3>
+      <p>Operasi mencakup penerimaan pelanggan dan pembayaran biaya usaha. Investasi mencatat jual beli aset seperti mesin.
+        Pendanaan mencakup setoran modal, pencairan pinjaman, dan pembayaran pokok utang.
+        Pengelompokan ini mengikuti tiga aktivitas dalam <a href="https://web.iaiglobal.or.id/PSAK-Umum/8">panduan laporan arus kas IAI</a>.</p>
+      <h3>Mengapa usaha untung tetapi kas menipis?</h3>
+      <p>Penjualan kredit bisa menambah laba sebelum pelanggan membayar. Sebaliknya, pinjaman menambah saldo tanpa menambah laba.
+        Masukkan piutang saat uangnya masuk. Jika pembayaran marketplace sudah dipotong biaya, jangan kurangi biaya yang sama lagi.</p>
+      <h3>Berapa kas yang kurang jika pembayaran terlambat?</h3>
+      <p>Di contoh warung, jika Rp2 juta dari penerimaan Januari baru cair pada Februari, saldo Januari turun menjadi Rp500 ribu.
+        Target saldo Rp1 juta berarti ada kekurangan Rp500 ribu. Simulasi hanya menggeser penerimaan yang sudah masuk dalam hitungan awal.</p>
+    </>}
     <h3>Asumsi dan batas penggunaan</h3>
     <p>{note.limits}</p>
     <p className={styles.version}>Versi rumus {formulaVersion}</p>

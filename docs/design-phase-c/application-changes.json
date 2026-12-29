@@ -123,7 +123,7 @@
     },
     {
       "path": "app/kalkulator/[slug]/page.tsx",
-      "sha256": "fa003718b8b1226a1e90cc0e2bb12eac41eac78397921ec61a5160ab57048e8b"
+      "sha256": "a5c5c4c795c5ca5d0184ead0d7a960b20d49e8e8675ff82fcbf78823d1f81dc6"
     },
     {
       "path": "lib/hpp-pricing.ts",
@@ -144,6 +144,30 @@
     {
       "path": "package-lock.json",
       "sha256": "9a602ff209540273de1b7255a1142bcd02b4f62e125ac10c17cbe9eeb5ccbb63"
+    },
+    {
+      "path": "lib/operations/cash-report.ts",
+      "sha256": "16831af1f0ddb5a1a768082f3ff06b668aae508d65545a2a5a1527ccdfb60654"
+    },
+    {
+      "path": "lib/operations/tools.ts",
+      "sha256": "0b40907ff3ea5c1c3f7bd5db4b0d788abe6ba920a4790dece916507b281133f2"
+    },
+    {
+      "path": "components/calculators/cash-report-form.tsx",
+      "sha256": "9224fa66ec4d22a37a12a17d8b6a75c39dc01505906f7aa5df7e9e0c00da7a23"
+    },
+    {
+      "path": "components/calculators/cash-report.module.css",
+      "sha256": "b9c378611c47cb1affa7db9ea2e87d67b6ee26bdbd74fb50f1d63478f10d9dd5"
+    },
+    {
+      "path": "components/calculators/views.tsx",
+      "sha256": "9b61636d4bd957ceecfee7f5a07a509fac6f76fcb8a4007e0fa28b5cc103a78e"
+    },
+    {
+      "path": "components/calculators/operations-methodology.tsx",
+      "sha256": "89303ed0354c8261ce4a16c0c7dd6b0da58e47af8b5e61ef37fd49e14d209247"
     }
   ]
 }

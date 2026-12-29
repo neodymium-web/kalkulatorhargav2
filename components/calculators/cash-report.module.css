@@ -1,0 +1,9 @@
+.full, .actions { grid-column: 1 / -1; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.group, .output { display: grid; gap: var(--space-3); min-width: 0; }
+.group { border: 1px solid var(--border-subtle); border-radius: var(--radius-panel); padding: var(--space-4); }
+.group legend { padding-inline: var(--space-2); font-weight: var(--weight-title); }
+.group strong { color: var(--text-secondary); }
+@media (min-width: 48rem) and (min-height: 56rem) {
+  .output { position: sticky; top: var(--space-4); }
+}

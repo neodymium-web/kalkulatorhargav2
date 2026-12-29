@@ -48,6 +48,7 @@ import { businessTools, type BusinessSlug } from '../../lib/business/tools'
 import { BusinessForm } from './business-form'
 import { BusinessMethodology } from './business-methodology'
 import { operationTools, type OperationSlug } from '../../lib/operations/tools'
+import { CashReportForm } from './cash-report-form'
 import { OperationsForm } from './operations-form'
 import { OperationsMethodology } from './operations-methodology'
 import { stockServiceTools, type StockServiceSlug } from '../../lib/stock-services/tools'
@@ -76,7 +77,7 @@ export const views: Readonly<Record<string, CalculatorView | undefined>> = {
   })),
   ...Object.fromEntries((Object.keys(operationTools) as OperationSlug[]).map(slug => {
     const view: CalculatorView = {
-      Form: () => <OperationsForm slug={slug} />,
+      Form: slug === 'arus-kas' ? CashReportForm : () => <OperationsForm slug={slug} />,
       Methodology: ({ formulaVersion }) => <OperationsMethodology slug={slug} formulaVersion={formulaVersion} />,
     }
     return [slug, view]
